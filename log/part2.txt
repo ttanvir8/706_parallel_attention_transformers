@@ -1,0 +1,57 @@
+
+Compiling code into a PyTorch module...
+
+
+Running Part 2 Test: Unfused Attention with Blocked Matmul
+
+----- RUNNING PYTORCH BASELINE -----
+
+
+----- PYTORCH BASELINE -----
+Execution Time:  1.584348201751709
+----------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg       CPU Mem  Self CPU Mem    # of Calls  
+----------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+          aten::matmul         0.87%     187.713us        46.92%      10.122ms       5.061ms      16.50 MB           0 B             2  
+             aten::bmm        45.16%       9.744ms        45.23%       9.758ms       4.879ms      16.50 MB      16.50 MB             2  
+         aten::softmax         0.10%      22.207us        35.88%       7.741ms       7.741ms      16.00 MB           0 B             1  
+        aten::_softmax        35.78%       7.719ms        35.78%       7.719ms       7.719ms      16.00 MB      16.00 MB             1  
+    PYTORCH - BASELINE        16.75%       3.614ms       100.00%      21.575ms      21.575ms     512.00 KB     -32.00 MB             1  
+       aten::transpose         0.38%      82.662us         0.45%      97.778us      97.778us           0 B           0 B             1  
+      aten::as_strided         0.13%      28.814us         0.13%      28.814us       5.763us           0 B           0 B             5  
+          aten::expand         0.33%      71.466us         0.39%      85.164us      21.291us           0 B           0 B             4  
+         aten::reshape         0.14%      29.997us         0.28%      60.384us      15.096us           0 B           0 B             4  
+            aten::view         0.14%      30.387us         0.14%      30.387us       7.597us           0 B           0 B             4  
+----------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 21.575ms
+
+PYTORCH - BASELINE statistics:
+cpu time: 21.574844ms
+mem usage: 524288 bytes
+
+----- RUNNING MANNUAL_PARALLEL IMPLEMENTATION -----
+
+
+----- MY_MANUAL IMPLEMENTATION -----
+Execution Time:  0.4197118282318115
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg       CPU Mem  Self CPU Mem    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                            aten::empty         0.02%     101.869us         0.02%     101.869us      33.956us       5.00 MB       5.00 MB             3  
+    MANNUAL_PARALLEL - BLOCKED MATMUL + UNFUSED SOFTMAX        99.38%     413.108ms       100.00%     415.670ms     415.670ms       4.50 MB      -1.00 MB             1  
+                                            aten::zeros         0.03%     120.067us         0.37%       1.519ms     759.677us       4.50 MB           0 B             2  
+                                            aten::clone         0.02%      71.182us         0.22%     908.140us     454.070us       1.00 MB           0 B             2  
+                                          aten::flatten         0.02%      96.936us         0.14%     592.177us     118.435us     512.00 KB           0 B             5  
+                                       aten::empty_like         0.00%      12.003us         0.01%      26.578us      26.578us     512.00 KB           0 B             1  
+                                    aten::empty_strided         0.01%      41.789us         0.01%      41.789us      41.789us     512.00 KB     512.00 KB             1  
+                                            aten::zero_         0.02%      70.160us         0.32%       1.312ms     655.997us           0 B           0 B             2  
+                                            aten::fill_         0.30%       1.242ms         0.30%       1.242ms     620.917us           0 B           0 B             2  
+                                             aten::view         0.01%      30.868us         0.01%      30.868us       7.717us           0 B           0 B             4  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 415.670ms
+
+MANNUAL_PARALLEL - BLOCKED MATMUL + UNFUSED SOFTMAX statistics:
+cpu time: 415.670424ms
+mem usage: 4718592 bytes
+
+Correctness Check (my_manual == PyTorch): True

@@ -1,0 +1,29 @@
+
+Compiling code into a PyTorch module...
+
+
+Running part 0 test: Pytorch Matmul + Softmax
+----- RUNNING PYTORCH BASELINE -----
+
+
+----- PYTORCH BASELINE -----
+Execution Time:  2.240980863571167
+----------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg       CPU Mem  Self CPU Mem    # of Calls  
+----------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+          aten::matmul         0.79%     186.986us        51.46%      12.254ms       6.127ms      16.50 MB           0 B             2  
+             aten::bmm        49.94%      11.892ms        49.99%      11.903ms       5.952ms      16.50 MB      16.50 MB             2  
+         aten::softmax         0.10%      22.634us        31.18%       7.424ms       7.424ms      16.00 MB           0 B             1  
+        aten::_softmax        31.08%       7.402ms        31.08%       7.402ms       7.402ms      16.00 MB      16.00 MB             1  
+    PYTORCH - BASELINE        17.07%       4.065ms       100.00%      23.812ms      23.812ms     512.00 KB     -32.00 MB             1  
+       aten::transpose         0.24%      57.562us         0.29%      69.064us      69.064us           0 B           0 B             1  
+      aten::as_strided         0.10%      23.009us         0.10%      23.009us       4.602us           0 B           0 B             5  
+          aten::expand         0.25%      59.997us         0.30%      71.504us      17.876us           0 B           0 B             4  
+         aten::reshape         0.11%      25.673us         0.22%      52.331us      13.083us           0 B           0 B             4  
+            aten::view         0.11%      26.658us         0.11%      26.658us       6.665us           0 B           0 B             4  
+----------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 23.812ms
+
+PYTORCH - BASELINE statistics:
+cpu time: 23.812316ms
+mem usage: 524288 bytes

@@ -1,0 +1,94 @@
+
+Compiling code into a PyTorch module...
+
+
+Running All Comparisons (N=128, d=32, B=1, H=4)
+
+Running PyTorch Baseline...
+Running Part 1: Naive...
+Running Part 2: Blocked...
+Running Part 3: Fused...
+Running Part 4: Flash...
+
+=========================================================================================================
+Implementation            | Time (ms)       | Speedup (PyTorch)    | Speedup (Naive)      | Correct   
+---------------------------------------------------------------------------------------------------------
+PyTorch Baseline          | 0.208           | 1.00x                | 34.37x               | N/A       
+Part 1: Naive             | 7.154           | 0.03x                | 1.00x                | True      
+Part 2: Blocked           | 7.050           | 0.03x                | 1.01x                | True      
+Part 3: Fused             | 1.825           | 0.11x                | 3.92x                | True      
+Part 4: Flash             | 0.451           | 0.46x                | 15.87x               | False     
+=========================================================================================================
+
+Running All Comparisons (N=256, d=32, B=1, H=4)
+
+Running PyTorch Baseline...
+Running Part 1: Naive...
+Running Part 2: Blocked...
+Running Part 3: Fused...
+Running Part 4: Flash...
+
+=========================================================================================================
+Implementation            | Time (ms)       | Speedup (PyTorch)    | Speedup (Naive)      | Correct   
+---------------------------------------------------------------------------------------------------------
+PyTorch Baseline          | 1.008           | 1.00x                | 28.91x               | N/A       
+Part 1: Naive             | 29.145          | 0.03x                | 1.00x                | True      
+Part 2: Blocked           | 27.801          | 0.04x                | 1.05x                | True      
+Part 3: Fused             | 6.706           | 0.15x                | 4.35x                | True      
+Part 4: Flash             | 0.566           | 1.78x                | 51.47x               | False     
+=========================================================================================================
+
+Running All Comparisons (N=512, d=32, B=1, H=4)
+
+Running PyTorch Baseline...
+Running Part 1: Naive...
+Running Part 2: Blocked...
+Running Part 3: Fused...
+Running Part 4: Flash...
+
+=========================================================================================================
+Implementation            | Time (ms)       | Speedup (PyTorch)    | Speedup (Naive)      | Correct   
+---------------------------------------------------------------------------------------------------------
+PyTorch Baseline          | 4.655           | 1.00x                | 27.59x               | N/A       
+Part 1: Naive             | 128.432         | 0.04x                | 1.00x                | True      
+Part 2: Blocked           | 110.170         | 0.04x                | 1.17x                | True      
+Part 3: Fused             | 25.084          | 0.19x                | 5.12x                | True      
+Part 4: Flash             | 0.715           | 6.51x                | 179.50x              | False     
+=========================================================================================================
+
+Running All Comparisons (N=1024, d=32, B=1, H=4)
+
+Running PyTorch Baseline...
+Running Part 1: Naive...
+Running Part 2: Blocked...
+Running Part 3: Fused...
+Running Part 4: Flash...
+
+=========================================================================================================
+Implementation            | Time (ms)       | Speedup (PyTorch)    | Speedup (Naive)      | Correct   
+---------------------------------------------------------------------------------------------------------
+PyTorch Baseline          | 21.431          | 1.00x                | 22.28x               | N/A       
+Part 1: Naive             | 477.499         | 0.04x                | 1.00x                | True      
+Part 2: Blocked           | 408.884         | 0.05x                | 1.17x                | True      
+Part 3: Fused             | 109.019         | 0.20x                | 4.38x                | True      
+Part 4: Flash             | 1.221           | 17.55x               | 391.01x              | False     
+=========================================================================================================
+
+Running All Comparisons (N=2048, d=32, B=1, H=4)
+
+Running PyTorch Baseline...
+Running Part 1: Naive...
+Running Part 2: Blocked...
+Running Part 3: Fused...
+Running Part 4: Flash...
+
+=========================================================================================================
+Implementation            | Time (ms)       | Speedup (PyTorch)    | Speedup (Naive)      | Correct   
+---------------------------------------------------------------------------------------------------------
+PyTorch Baseline          | 81.579          | 1.00x                | 23.43x               | N/A       
+Part 1: Naive             | 1911.252        | 0.04x                | 1.00x                | True      
+Part 2: Blocked           | 1598.678        | 0.05x                | 1.20x                | True      
+Part 3: Fused             | 362.067         | 0.23x                | 5.28x                | True      
+Part 4: Flash             | 2.465           | 33.09x               | 775.28x              | False     
+=========================================================================================================
+

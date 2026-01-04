@@ -1,0 +1,60 @@
+
+Compiling code into a PyTorch module...
+
+
+Running Part 4 Test: Flash Attention (bc=256, br=256)
+
+----- RUNNING PYTORCH BASELINE -----
+
+
+----- PYTORCH BASELINE -----
+Execution Time:  1.5917773246765137
+----------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg       CPU Mem  Self CPU Mem    # of Calls  
+----------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+          aten::matmul         0.90%     206.995us        51.73%      11.890ms       5.945ms      16.50 MB           0 B             2  
+             aten::bmm        50.05%      11.504ms        50.10%      11.516ms       5.758ms      16.50 MB      16.50 MB             2  
+         aten::softmax         0.10%      23.249us        30.20%       6.941ms       6.941ms      16.00 MB           0 B             1  
+        aten::_softmax        30.09%       6.917ms        30.09%       6.917ms       6.917ms      16.00 MB      16.00 MB             1  
+    PYTORCH - BASELINE        17.77%       4.085ms       100.00%      22.985ms      22.985ms     512.00 KB     -32.00 MB             1  
+       aten::transpose         0.25%      57.739us         0.30%      69.466us      69.466us           0 B           0 B             1  
+      aten::as_strided         0.10%      24.055us         0.10%      24.055us       4.811us           0 B           0 B             5  
+          aten::expand         0.27%      62.448us         0.33%      74.776us      18.694us           0 B           0 B             4  
+         aten::reshape         0.11%      25.821us         0.23%      51.736us      12.934us           0 B           0 B             4  
+            aten::view         0.11%      25.915us         0.11%      25.915us       6.479us           0 B           0 B             4  
+----------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 22.985ms
+
+PYTORCH - BASELINE statistics:
+cpu time: 22.985004ms
+mem usage: 524288 bytes
+
+----- RUNNING MANNUAL_PARALLEL IMPLEMENTATION -----
+
+
+----- MY_MANUAL IMPLEMENTATION -----
+Execution Time:  0.01033639907836914
+--------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg       CPU Mem  Self CPU Mem    # of Calls  
+--------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                           aten::empty         2.80%     145.566us         2.80%     145.566us      11.197us       1.66 MB       1.66 MB            13  
+                           aten::zeros         4.24%     220.511us        23.96%       1.247ms     103.909us       1.16 MB           0 B            12  
+                           aten::clone         1.21%      63.136us        13.27%     690.616us     345.308us       1.00 MB           0 B             2  
+    MANNUAL_PARALLEL - FLASH ATTENTION        59.26%       3.083ms        81.64%       4.248ms       4.248ms     512.00 KB      -1.00 MB             1  
+                         aten::flatten         2.53%     131.431us        11.33%     589.459us      39.297us     512.00 KB           0 B            15  
+                      aten::empty_like         0.21%      11.116us         0.50%      26.034us      26.034us     512.00 KB           0 B             1  
+                   aten::empty_strided         0.55%      28.365us         0.55%      28.365us      28.365us     512.00 KB     512.00 KB             1  
+                           aten::zero_         4.70%     244.421us        17.22%     895.746us      74.646us           0 B           0 B            12  
+                           aten::fill_        12.52%     651.325us        12.52%     651.325us     217.108us           0 B           0 B             3  
+                            aten::view         0.87%      45.155us         0.87%      45.155us       4.515us           0 B           0 B            10  
+--------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 5.203ms
+
+MANNUAL_PARALLEL - FLASH ATTENTION statistics:
+cpu time: 4.248022ms
+mem usage: 524288 bytes
+
+Correctness Check (my_manual == PyTorch): False
+
+-------------------------------------------
+ YOUR ATTENTION PRODUCED INCORRECT RESULTS
