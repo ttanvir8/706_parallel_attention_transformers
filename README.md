@@ -1,0 +1,2 @@
+# 706_parallel_attention_transformers
+parallel attention of transformers
